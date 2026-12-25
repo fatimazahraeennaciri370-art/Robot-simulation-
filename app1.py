@@ -82,7 +82,7 @@ class Canvas:
         spans = "".join(f'<tspan x="{x}" y="{top + i * step}">{escape(t)}</tspan>'
                         for i, t in enumerate(lines))
         clicks = ' style="pointer-events:none"' if state == "disabled" else ""
-        self._add(tags, f'<text fill="{fill}" font-size="{px}" font-weight="{font[2]}" '
+        self._add(tags, f'<text fill="{fill}" font-size="{px}" font-weight="{font[2] if len(font) > 2 else 'normal'}" '
                         f'text-anchor="{align}" dominant-baseline="central"{clicks}>{spans}</text>')
 
 
